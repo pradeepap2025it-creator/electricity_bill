@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Bill</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>⚡ Electricity Bill Generator</h2>
+
+    <p>Welcome <b>{{ request.session.user }}</b> |
+    <a href="{% url 'logout' %}">Logout</a></p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="customer_id" placeholder="Customer ID" required>
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="address" placeholder="Address" required>
+        <input type="number" name="units" placeholder="Units Consumed" required>
+
+        <label>Due Date:</label>
+        <input type="date" name="due_date" required>
+
+        <label>Payment Date:</label>
+        <input type="date" name="payment_date">
+
+        <button type="submit">Generate Bill</button>
+    </form>
+</div>
+
+</body>
+</html>
